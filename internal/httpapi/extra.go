@@ -191,7 +191,6 @@ func (a *api) itemStats(w http.ResponseWriter, r *http.Request) {
 	q := r.URL.Query()
 	stats, err := a.svc.ItemStatistics(r.Context(), service.StatsInput{
 		TimeFrom: q.Get("time_from"),
-		TimeTo:   q.Get("time_to"),
 	})
 	if err != nil {
 		writeErr(w, err)
