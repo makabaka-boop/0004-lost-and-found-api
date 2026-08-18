@@ -27,7 +27,8 @@ func (a *api) listNotifications(w http.ResponseWriter, r *http.Request) {
 		writeErr(w, err)
 		return
 	}
-	writeData(w, http.StatusOK, map[string]any{"notifications": items, "total": total})
+	resp := map[string]any{"notifications": items, "total": total}
+	writeData(w, http.StatusOK, resp)
 }
 
 // markNotificationRead handles POST /api/v1/notifications/{id}/read.

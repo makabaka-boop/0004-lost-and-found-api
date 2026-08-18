@@ -27,9 +27,10 @@ func (r *NotificationRepo) Create(ctx context.Context, n *model.Notification) er
 // ListByUser returns a user's notifications, newest first, with pagination.
 func (r *NotificationRepo) ListByUser(ctx context.Context, userID int64, onlyUnread bool, limit, offset int) ([]model.Notification, int64, error) {
 	where := " WHERE user_id = $1"
+	listWhere := where
 	args := []any{userID}
 	if onlyUnread {
-		where += " AND read = false"
+		listWhere += " AND read = false"
 	}
 	var total int64
 	if err := r.tx.QueryRow(ctx, "SELECT count(*) FROM notifications"+where, args...).Scan(&total); err != nil {
@@ -39,7 +40,7 @@ func (r *NotificationRepo) ListByUser(ctx context.Context, userID int64, onlyUnr
 	args = append(args, limit, offset)
 	rows, err := r.tx.Query(ctx,
 		`SELECT id, user_id, item_id, type, title, body, read, created_at
-		 FROM notifications`+where+` ORDER BY created_at DESC LIMIT $2 OFFSET $3`, args...)
+		 FROM notifications`+listWhere+` ORDER BY created_at DESC LIMIT $2 OFFSET $3`, args...)
 	if err != nil {
 		return nil, 0, err
 	}
