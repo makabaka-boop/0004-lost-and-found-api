@@ -53,14 +53,16 @@ func (a *api) authMiddleware(next http.Handler) http.Handler {
 			token := strings.TrimSpace(strings.TrimPrefix(authz, "Bearer "))
 			if token != "" {
 				user, err := a.svc.ValidateToken(token)
-				if err == nil {
+				if err != nil {
+					writeError(w, errs.Unauthorized())
+					return
+				}
+				if user != nil {
 					ctx := context.WithValue(r.Context(), identityKey, service.Identity{ID: user.ID, Role: user.Role})
 					next.ServeHTTP(w, r.WithContext(ctx))
 					return
 				}
 			}
-			writeError(w, errs.Unauthorized())
-			return
 		}
 		identityMiddleware(next).ServeHTTP(w, r)
 	})

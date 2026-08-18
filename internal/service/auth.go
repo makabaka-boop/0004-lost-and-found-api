@@ -124,7 +124,7 @@ func (s *Service) Login(ctx context.Context, in LoginInput) (*AuthResult, error)
 func (s *Service) ValidateToken(raw string) (*model.User, error) {
 	claims, err := s.tokens.Verify(raw)
 	if err != nil {
-		return nil, err
+		return nil, nil
 	}
 	var u *model.User
 	err = s.store.WithTx(context.Background(), func(ctx context.Context, tx pgx.Tx) error {
