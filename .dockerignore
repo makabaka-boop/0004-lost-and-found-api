@@ -1,0 +1,21 @@
+# 版本控制
+.git
+.gitignore
+
+# 评测文件（避免污染构建上下文，但保留在源码仓库）
+*.zip
+
+# 依赖产物（构建时自动下载）
+vendor/
+node_modules/
+
+# 编译产物
+*.exe
+*.bin
+server
+data/
+
+# 本地生成与临时文件
+*.log
+*.tmp
+.DS_Store
