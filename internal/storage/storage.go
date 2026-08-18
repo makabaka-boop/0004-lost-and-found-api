@@ -27,7 +27,8 @@ func NewLocal(root string) *Local { return &Local{root: root} }
 // Put writes r to root/key and returns a public-facing relative URL.
 func (l *Local) Put(ctx context.Context, key string, r io.Reader) (string, int64, error) {
 	full := filepath.Join(l.root, key)
-	if err := os.MkdirAll(filepath.Dir(full), 0o755); err != nil {
+	dir := filepath.Dir(full)
+	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return "", 0, fmt.Errorf("create dir: %w", err)
 	}
 	f, err := os.Create(full)

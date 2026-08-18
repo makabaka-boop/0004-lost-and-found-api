@@ -29,15 +29,14 @@ func (s *Service) AddAttachment(ctx context.Context, st storage.Store, in Attach
 	var a *model.Attachment
 	err := s.store.WithTx(ctx, func(ctx context.Context, tx pgx.Tx) error {
 		itemRepo := repository.NewItemRepo(tx)
+		url, size, err := st.Put(ctx, in.ObjectKey, in.Reader)
+		if err != nil {
+			return err
+		}
 		if _, err := itemRepo.GetByID(ctx, in.ItemID); err != nil {
 			if isNoRows(err) {
 				return errs.NotFound("物品不存在")
 			}
-			return err
-		}
-
-		url, size, err := st.Put(ctx, in.ObjectKey, in.Reader)
-		if err != nil {
 			return err
 		}
 		att := &model.Attachment{
