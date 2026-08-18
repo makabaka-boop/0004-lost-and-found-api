@@ -100,12 +100,12 @@ func timeClause(tr StatsTimeRange, offset int) (string, []any) {
 	idx := offset + 1
 	if tr.From != "" {
 		args = append(args, tr.From)
-		clauses = append(clauses, "event_time >= $"+itoa(idx))
+		clauses = append(clauses, "created_at >= $"+itoa(idx))
 		idx++
 	}
 	if tr.To != "" {
 		args = append(args, tr.To)
-		clauses = append(clauses, "event_time <= $"+itoa(idx))
+		clauses = append(clauses, "created_at < $"+itoa(idx))
 	}
 	where := ""
 	if len(clauses) > 0 {

@@ -19,7 +19,7 @@ type StatsInput struct {
 func (s *Service) ItemStatistics(ctx context.Context, in StatsInput) (*model.ItemStats, error) {
 	var out *model.ItemStats
 	err := s.store.WithTx(ctx, func(ctx context.Context, tx pgx.Tx) error {
-		stats, err := repository.NewStatsRepo(tx).ItemStats(ctx, repository.StatsTimeRange{From: in.TimeFrom, To: in.TimeTo})
+		stats, err := repository.NewStatsRepo(tx).ItemStats(ctx, statsRange(in))
 		if err != nil {
 			return err
 		}
@@ -27,4 +27,12 @@ func (s *Service) ItemStatistics(ctx context.Context, in StatsInput) (*model.Ite
 		return nil
 	})
 	return out, err
+}
+
+func statsRange(in StatsInput) repository.StatsTimeRange {
+	tr := repository.StatsTimeRange{From: in.TimeFrom}
+	if in.TimeFrom == "" {
+		tr.To = in.TimeTo
+	}
+	return tr
 }
