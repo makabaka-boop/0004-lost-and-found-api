@@ -5,7 +5,6 @@ import (
 	"context"
 	"encoding/csv"
 	"strconv"
-	"strings"
 
 	"github.com/jackc/pgx/v5"
 
@@ -79,7 +78,7 @@ func (s *Service) ExportLogsCSV(ctx context.Context, in QueryLogsInput) ([]byte,
 				string(l.ToStatus),
 				strconv.FormatInt(l.OperatorID, 10),
 				string(l.OperatorRole),
-				strings.ReplaceAll(derefString(l.Reason), "\n", " "),
+				derefString(l.Reason),
 				string(l.Result),
 				l.CreatedAt.Format("2006-01-02T15:04:05Z07:00"),
 			}
